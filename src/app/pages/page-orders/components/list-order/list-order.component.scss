@@ -1,0 +1,109 @@
+.list-order {
+    padding: 1rem;
+    background-color: var(--project-white-primary-color);
+    border-radius: 1rem;
+    box-shadow: rgba(9, 30, 66, 0.25) 0px 1px 1px, rgba(9, 30, 66, 0.13) 0px 0px 1px 1px;
+    overflow: hidden;
+    
+    .p-card-header {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0));
+        color: #e8ecff;
+    }
+
+    .p-card-body {
+        background: #151936;
+        color: #e8ecff;
+        border-radius: 16px;
+    }
+}
+
+.toolbar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 12px;
+
+    .date-picker {
+        display: grid;
+        gap: 6px;
+
+        label {
+            font-size: 14px;
+            color: #d9defb;
+        }
+    }
+
+    .meta .count {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 10px 14px;
+        border-radius: 12px;
+        color: #e8ecff;
+    }
+}
+
+.p-table {
+    .p-datatable-thead>tr>th {
+        background: rgba(255, 255, 255, 0.06);
+        color: #dfe4ff;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-weight: 600;
+    }
+
+    .p-datatable-tbody>tr>td {
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(255, 255, 255, 0.03);
+        color: #eef1ff;
+        vertical-align: top;
+    }
+}
+
+.p-inputtext,
+.p-calendar .p-inputtext {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border-radius: 10px;
+}
+
+
+.time {
+    font-variant-numeric: tabular-nums;
+}
+
+.items {
+    color: #696969;
+}
+
+.actions {
+    display: flex;
+    gap: 6px;
+}
+
+.empty {
+    text-align: center;
+    padding: 24px;
+    color: #a6b0cf;
+}
+
+@media all and (max-width: 760px) {
+    .list-order {
+        padding: 0;
+        background-color: var(--project-white-primary-color);
+        border-radius: 1rem;
+        box-shadow: rgba(9, 30, 66, 0.25) 0px 1px 1px, rgba(9, 30, 66, 0.13) 0px 0px 1px 1px;
+
+        .p-card-header {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0));
+            color: #e8ecff;
+        }
+
+        .p-card-body {
+            background: #151936;
+            color: #e8ecff;
+            border-radius: 16px;
+        }
+    }
+
+}

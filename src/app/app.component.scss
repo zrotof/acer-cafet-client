@@ -1,0 +1,63 @@
+.app {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-height: 100vh;
+    min-height: 100svh;
+    background-color: var(--project-blue-tertiary-color);
+    
+    .content{
+        padding-top: 4rem;
+        width: 100%;
+        margin: 0 auto;
+    }
+}
+
+.card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0;
+    background: #fff
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse
+}
+
+.table th,
+.table td {
+    border-bottom: 1px solid var(--border);
+    padding: 8px;
+    text-align: left
+}
+
+.flex {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap
+}
+
+input,
+select {
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px
+}
+
+.grid {
+    display: grid;
+    gap: 10px
+}
+
+.grid-2 {
+    grid-template-columns: 1fr 1fr
+}
+
+@media (max-width:900px) {
+    .grid-2 {
+        grid-template-columns: 1fr
+    }
+}

@@ -1,0 +1,10 @@
+<div class="page-orders">
+    <div class="total-bloc-date-picker">
+        <app-day-total [totalGroupByPaiementWays]="orderTotalGroupByPaiementWays()"></app-day-total>
+        <app-order-date-picker></app-order-date-picker>
+    </div>
+    <div class="orders-bloc">
+        <app-create-order [paymentWays]="paymentWays()" [products]="products()" ></app-create-order>
+        <app-list-order [orders]="(orders()) !" (orderToOpen)="onOpenOrderEventHandler($event)" (orderToDelete)="onDeleterOrderEventHandler($event)"></app-list-order>
+    </div>
+</div>

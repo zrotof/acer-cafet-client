@@ -1,0 +1,23 @@
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    height: 4rem;
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--project-white-primary-color);
+    z-index: 9;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+
+    h1{
+        font-weight: 800;
+        line-height: 1;
+        font-size: 1.3rem;
+    }
+
+    ul {
+        display: flex;
+        gap: 1.5rem;
+    }
+}

@@ -1,0 +1,125 @@
+<div class="create-order-card">
+    <h2>
+        @if(mode === 'create'){
+        Enregistrer une commande
+        }
+        @else {
+            Modifier la commande de {{currentOrder()?.customerName}}
+        }
+    </h2>
+    <form [formGroup]="orderForm" (ngSubmit)="mode === 'create' ? onSaveOrder() : onEditOrder()" novalidate (keydown.enter)="$event.preventDefault()">
+        <div class="grid two">
+            <div class="field">
+                <label for="customerName">Nom du client <span>*</span></label>
+
+                <p-inputgroup>
+                    <p-inputgroup-addon>
+                        <i class="pi pi-user"></i>
+                    </p-inputgroup-addon>
+                    <input pInputText formControlName="customerName" placeholder="Nom" />
+                </p-inputgroup>
+
+                @if (orderForm.get('customerName')?.touched && orderForm.get('customerName')?.errors?.['required']) {
+                <small class="error">
+                    Le nom du client est requis.
+                </small>
+                }
+            </div>
+
+            <div class="field">
+                <label for="payment">Moyen de paiement <span>*</span></label>
+                <p-select id="payment" formControlName="paymentMethod" [options]="paymentWays() || dialogPaymentWays()"
+                    placeholder="Choisir le moyen de paiement"
+                    [class]="{'invalid': orderForm.get('paymentMethod')?.touched && orderForm.get('paymentMethod')?.invalid}">
+                </p-select>
+                @if (orderForm.get('paymentMethod')?.touched && orderForm.get('paymentMethod')?.errors?.['required']) {
+                <small class="error">
+                    Le moyen de paiement est requis.
+                </small>
+                }
+            </div>
+        </div>
+
+        <div formArrayName="items" class="items">
+            @for (g of items.controls; track g; let i = $index) {
+            <div class="item-row" [formGroupName]="i">
+                <!-- Produit -->
+                <div class="field article">
+                    <label>Article <span>*</span></label>
+
+                    <p-autocomplete formControlName="product" placeholder="Choisissez l'article" [dropdown]="true"
+                        [suggestions]="filteredProducts! " (completeMethod)="filterProduct($event)"
+                        (onSelect)="onProductSelect(g, g.get('product')?.value)" optionLabel="name"
+                        emptySelectionMessage="Article non trouvé" />
+
+                    @if (g.get('product')?.touched && g.get('product')?.errors?.['required']) {
+                    <small class="error">
+                        Choisis un article.
+                    </small>
+                    }
+                </div>
+
+                <!-- Quantité -->
+                <div class="field qty">
+                    <label>Quantité <span>*</span></label>
+                    <p-inputNumber formControlName="quantity" [min]="1" [showButtons]="true" buttonLayout="horizontal"
+                        incrementButtonIcon="pi pi-plus" decrementButtonIcon="pi pi-minus"
+                        [class]="{'invalid': g.get('quantity')?.touched && g.get('quantity')?.invalid}">
+                    </p-inputNumber>
+                    @if (g.get('quantity')?.touched && g.get('quantity')?.errors?.['min']) {
+                    <small class="error">
+                        Quantité minimale : 1
+                    </small>
+                    }
+                </div>
+
+                <!-- Prix unitaire modifiable -->
+                <div class="field price">
+                    <label>Prix unitaire (€) <span>*</span></label>
+                    <p-inputNumber formControlName="price" mode="currency" currency="EUR" locale="fr-FR" [min]="0"
+                        [class]="{'invalid': g.get('price')?.touched && g.get('price')?.invalid}">
+                    </p-inputNumber>
+                </div>
+
+                <!-- Sous-total -->
+                <div class="subtotal">
+                    <span class="label">Total</span>
+                    <span class="value">
+                        {{
+                        g.get('quantity')?.value * g.get('price')?.value
+                        }} €
+                    </span>
+                </div>
+
+                <button type="button" class="delete" aria-label="Supprimer la ligne" (click)="removeItem(i)">
+                    <i class="pi pi-trash"></i>
+                </button>
+            </div>
+            }
+        </div>
+
+        <div class="add-line">
+            <button pButton type="button" icon="pi pi-plus" label="Ajouter un article" (click)="addItem()"></button>
+        </div>
+
+        <p-divider></p-divider>
+
+        <div class="total-save">
+            <div class="order-total">
+                <span>Total commande</span>
+                <strong>{{ total() }} €</strong>
+            </div>
+
+            <div class="save">
+                @if (mode === 'create') {
+                    <button pButton type="submit" label="Enregistrer la commande" icon="pi pi-check"
+                        class="p-button-lg"></button>
+                }
+                @else {
+                    <button pButton type="submit" label="Modifier la commande" icon="pi pi-pencil"
+                        class="p-button-lg"></button>
+                }
+            </div>
+        </div>
+    </form>
+</div>

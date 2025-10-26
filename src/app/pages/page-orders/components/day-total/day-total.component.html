@@ -1,0 +1,19 @@
+<div class="day-total">
+    <h2>
+        <span>Total</span>
+        <span> {{total() | number}} €</span>
+    </h2>
+
+    <ul class="paiements">
+        @for (paiement of totalGroupByPaiementWays(); track $index) {
+        @if ($index !== 0) {
+            <p-divider></p-divider>
+        }
+
+        <li>
+            <span> {{paiement.label}} </span>
+            <span> {{paiement.value | number}} €</span>
+        </li>
+        }
+    </ul>
+</div>

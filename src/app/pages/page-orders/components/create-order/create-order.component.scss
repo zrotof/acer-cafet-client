@@ -1,0 +1,404 @@
+.create-order-card {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1.5rem 2rem 2rem;
+    border-radius: 1rem;
+    background-color: var(--project-white-primary-color);
+    box-shadow: rgba(9, 30, 66, 0.25) 0px 1px 1px, rgba(9, 30, 66, 0.13) 0px 0px 1px 1px;
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+
+        .grid.two {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            label {
+                font-size: 1rem;
+                font-weight: 500;
+                color: var(--project-black-primary-color);
+
+                span {
+                    color: #ff6b6b;
+                }
+            }
+
+            .invalid,
+            .p-inputtext.ng-invalid.ng-touched,
+            .p-dropdown.ng-invalid.ng-touched,
+            .p-inputnumber.ng-invalid.ng-touched {
+                outline: 0;
+                border-color: #ff6b6b !important;
+                box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.18) !important;
+            }
+
+            .error {
+                color: #ff6b6b;
+                font-size: 12px;
+                margin-top: -2px;
+            }
+
+            .hint {
+                color: #a6b0cf;
+                font-size: 12px;
+                margin-top: 2px;
+            }
+        }
+
+        .items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+
+            .item-row {
+                display: flex;
+                gap: 1rem;
+
+                .p-autocomplete {
+                    width: 100%;
+                }
+
+                .article {
+                    flex: 1;
+                }
+
+                .qty {
+                    p-inputNumber {
+                        input {
+                            width: 87px;
+                        }
+                    }
+                }
+
+                .price {
+                    p-inputNumber {
+                        input {
+                            width: 137px;
+                        }
+                    }
+                }
+
+                .subtotal {
+                    display: flex;
+                    flex-direction: column;
+                    align-self: flex-end;
+                    align-items: flex-end;
+                    gap: 1rem;
+                    width: 85px;
+
+                    .label {
+                        font-size: 1rem;
+                        font-weight: 500;
+                    }
+
+                    .value {
+                        line-height: 1;
+                    }
+                }
+
+                .delete {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    align-self: flex-end;
+                    width: 45px;
+                    height: 45px;
+                    border-radius: 50%;
+                    align-self: flex-end;
+                    font-size: 1.3rem;
+                    background-color: transparent;
+                    cursor: pointer;
+                    border: 1px solid var(--project-black-primary-color);
+
+                    &:hover {
+                        color: #ff6b6b;
+                        background-color: rgba(255, 0, 0, 0.054);
+                        border: transparent;
+                        border: 1px solid #ff6b6b;
+                    }
+                }
+            }
+        }
+
+        .add-line {
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: -0.5rem;
+
+            .p-button {
+                border-radius: 12px;
+            }
+        }
+
+        .total-save {
+            display: flex;
+            justify-content: space-between;
+            gap: 4rem;
+            margin-top: -0.5rem;
+
+            .order-total {
+                display: flex;
+                flex-direction: column;
+
+                span {
+                    color: #a6b0cf;
+                }
+
+                strong {
+                    font-size: 2rem;
+                    line-height: 1;
+                }
+            }
+
+            .save {
+                display: flex;
+                justify-content: flex-end;
+
+                .p-button {
+                    border-radius: 12px;
+                    font-weight: 700;
+                }
+            }
+        }
+    }
+}
+
+
+@media all and (max-width: 760px) {
+    .create-order-card {
+        gap: 1rem;
+        padding: 1rem;
+
+        h2 {
+            font-size: 1.2rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+
+            .grid.two {
+                gap: 0.8rem;
+
+                label {
+                    font-size: 0.92rem;
+                }
+
+                p-select {
+                    width: 100%;
+
+                    span {
+                        width: 100px;
+                    }
+                }
+            }
+
+            .field {
+                display: grid;
+                flex-direction: column;
+                gap: 8px;
+
+                label {
+                    font-size: 1rem;
+                    font-weight: 500;
+                    color: var(--project-black-primary-color);
+
+                    span {
+                        color: #ff6b6b;
+                    }
+                }
+
+                .invalid,
+                .p-inputtext.ng-invalid.ng-touched,
+                .p-dropdown.ng-invalid.ng-touched,
+                .p-inputnumber.ng-invalid.ng-touched {
+                    outline: 0;
+                    border-color: #ff6b6b !important;
+                    box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.18) !important;
+                }
+
+                .error {
+                    color: #ff6b6b;
+                    font-size: 12px;
+                    margin-top: -2px;
+                }
+
+                .hint {
+                    color: #a6b0cf;
+                    font-size: 12px;
+                    margin-top: 2px;
+                }
+            }
+
+            .items {
+                display: flex;
+                flex-direction: column;
+                gap: 0.8rem;
+
+                .item-row {
+                    display: grid;
+                    position: relative;
+                    grid-template-columns: 1fr 1fr 1fr;
+                    gap: 1rem;
+                    padding: 0.8rem;
+                    background-color: #eff2f2;
+                    border-radius: 0.8rem;
+                    padding-top: 2rem;
+
+                    grid-template-areas:
+                        "article  article article"
+                        "qty      price   subtotal"
+                        "delete delete delete";
+
+
+                    label {
+                        font-size: 0.92rem;
+                    }
+
+                    .p-autocomplete {
+                        width: 100%;
+                    }
+
+                    .article {
+                        flex: 1;
+                    }
+
+                    .qty {
+                        p-inputNumber {
+                            input {
+                                width: 87px;
+                            }
+                        }
+                    }
+
+                    .price {
+                        p-inputNumber {
+                            input {
+                                width: 137px;
+                            }
+                        }
+                    }
+
+                    .subtotal {
+                        display: flex;
+                        flex-direction: column;
+                        align-self: flex-end;
+                        align-items: flex-end;
+                        gap: 1rem;
+                        width: 100%;
+
+                        .label {
+                            font-size: 1rem;
+                            font-weight: 700;
+                            color: var(--project-black-primary-color);
+                        }
+
+                        .value {
+                            line-height: 1;
+                            color: var(--project-black-primary-color);
+                            font-weight: 700;
+                            font-size: 1.2rem;
+                        }
+                    }
+
+                    .delete {
+                        position: absolute;
+                        top: 10px;
+                        right: 10px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        align-self: flex-end;
+                        width: 45px;
+                        height: 45px;
+                        border-radius: 50%;
+                        align-self: flex-end;
+                        font-size: 1.3rem;
+                        background-color: transparent;
+                        cursor: pointer;
+                        border: 1px solid var(--project-black-primary-color);
+
+                        &:hover {
+                            color: #ff6b6b;
+                            background-color: rgba(255, 0, 0, 0.054);
+                            border: transparent;
+                            border: 1px solid #ff6b6b;
+                        }
+                    }
+                }
+
+                .item-row .article {
+                    grid-area: article;
+                }
+
+                .item-row .qty {
+                    grid-area: qty;
+                }
+
+                .item-row .price {
+                    grid-area: price;
+                }
+
+                .item-row .subtotal {
+                    grid-area: subtotal;
+                }
+
+                .item-row .delete {
+                    grid-area: unset;
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 12px;
+                    color: #c23333;
+                    border: 1px solid #c23333;
+                    background-color: #fff8f8;
+
+                    &:hover {
+                        background-color: #c23333;
+                        color: var(--project-white-primary-color);
+                    }
+                }
+            }
+
+            .add-line {
+                margin-bottom: -1rem;
+
+                .p-button {
+                    border-radius: 12px;
+                }
+            }
+
+            .total-save {
+                flex-direction: column;
+                gap: 0.5rem;
+                margin-top: -1.2rem;
+
+                .order-total {
+                    flex-direction: row;
+                    justify-content: space-between;
+
+                    strong {
+                        font-size: 1.5rem;
+                    }
+                }
+
+                .save {
+                    .p-button {
+                        width: 100%;
+                        font-size: 1rem;
+                    }
+                }
+            }
+        }
+    }
+}

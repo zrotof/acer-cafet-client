@@ -1,0 +1,54 @@
+<div class="list-order">
+    <p-table
+    [value]="orders()"
+    [paginator]="true"
+    [rows]="10"
+    [rowsPerPageOptions]="[10,20,50]"
+    [responsiveLayout]="'scroll'"
+    [tableStyle]="{'min-width':'900px'}"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width: 90px">Heure</th>
+        <th style="width: 180px">Nom</th>
+        <th>Commande</th>
+        <th style="width: 120px; text-align: right;">Total</th>
+        <th style="width: 120px;">Paiement</th>
+        <th style="width: 120px;">Actions</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-row>
+      <tr>
+        <td>
+          <span class="time">{{ row.paidAt | date:'HH:mm' }}</span>
+        </td>
+        <td>
+          <strong>{{ row.customerName }}</strong>
+        </td>
+        <td>
+          <span class="items">{{ itemsSummary(row.items) }}</span>
+        </td>
+        <td style="text-align: right;">
+          <strong>{{ currency(orderTotal(row.items)) }}</strong>
+        </td>
+        <td>
+          <p-tag
+            [severity]="paymentSeverity(row.paymentMethod)"
+            [value]="row.paymentMethod">
+          </p-tag>
+        </td>
+        <td class="actions">
+          <button pButton type="button" icon="pi pi-pencil" class="p-button-text" (click)="onViewOrderEventTrigger(row.id)" pTooltip="Modifier"></button>
+          <button pButton type="button" icon="pi pi-trash" class="p-button-text p-button-danger" (click)="onDeleterOrderEventTrigger(row.id)" pTooltip="Supprimer"></button>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="6" class="empty">Aucune commande pour cette date.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

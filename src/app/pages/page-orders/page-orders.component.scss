@@ -1,0 +1,66 @@
+.page-orders {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    gap: 1.5rem;
+
+    .total-bloc-date-picker {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        width: 380px;
+        flex-shrink: 0;
+        position: sticky;
+        top: 6rem;
+        padding: 1.5rem;
+        border-radius: 1rem;
+        background-color: var(--project-white-primary-color);
+        box-shadow: rgba(9, 30, 66, 0.25) 0px 1px 1px, rgba(9, 30, 66, 0.13) 0px 0px 1px 1px;
+    }
+
+    .orders-bloc {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        padding-bottom: 2rem;
+        width: calc(100% - 380px - 1.5rem);
+    }
+}
+
+@media all and (max-width: 1180px) {
+    .page-orders {
+        flex-direction: column;
+
+        .total-bloc-date-picker {
+            flex-direction: column-reverse;
+            gap: 1.5rem;
+            width: 100%;
+            flex-shrink: 0;
+            position: relative;
+            top: 0;
+        }
+
+        .orders-bloc {
+            width: 100%;
+        }
+    }
+}
+
+@media all and (max-width: 760px) {
+    .page-orders {
+        flex-direction: column;
+
+        .total-bloc-date-picker {
+            flex-direction: column-reverse;
+            gap: 1.5rem;
+            width: 100%;
+            padding: 1rem;
+            gap: 1rem;
+
+        }
+
+        .orders-bloc {
+            width: 100%;
+        }
+    }
+}

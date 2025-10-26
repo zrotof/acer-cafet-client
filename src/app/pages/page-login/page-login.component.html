@@ -1,0 +1,66 @@
+<div class="login-page">
+  <div class="image-side" role="img" aria-label="Cafétéria — église de Rennes">
+    <p-carousel [value]="images" [numVisible]="1" [numScroll]="1" [circular]="true" autoplayInterval="3000">
+      <ng-template let-image #item>
+        <div class="image-wrapper">
+          <img [ngSrc]="image" fill priority>
+        </div>
+      </ng-template>
+    </p-carousel>
+  </div>
+
+  <div class="form-side">
+    <div class="welcome">
+      <h1>Bienvenue sur le site de la cafétariat <span> Acer
+          église de Rennes</span>
+      </h1>
+      <p class="subtitle">Connecte-toi pour accéder à l’espace de gestion.</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="email">Adresse e-mail</label>
+        <input id="email" type="email" placeholder="ex: nom@exemple.com" formControlName="email"
+          [class.invalid]="f.email.touched && f.email.invalid" autocomplete="username" required
+          aria-describedby="emailHelp" />
+        <div id="emailHelp" class="hint">Utilise l’e-mail fourni par l’équipe.</div>
+        <div class="error" *ngIf="f.email.touched && f.email.errors?.['required']">
+          L’e-mail est requis.
+        </div>
+        <div class="error" *ngIf="f.email.touched && f.email.errors?.['email']">
+          Format d’e-mail invalide.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Mot de passe</label>
+        <div class="password-wrap">
+          <input id="password" [type]="hide() ? 'password' : 'text'" placeholder="••••••••" formControlName="password"
+            [class.invalid]="f.password.touched && f.password.invalid" autocomplete="current-password" required
+            minlength="6" />
+          <button type="button" class="eye" (click)="togglePassword()" aria-label="Afficher/Masquer le mot de passe">
+            {{ hide() ? '👁️' : '🙈' }}
+          </button>
+        </div>
+
+        @if(f.password.touched && f.password.errors?.['required']){
+        <div class="error">
+          Le mot de passe est requis.
+        </div>
+        }
+        @if (f.password.touched && f.password.errors?.['minlength']) {
+        <div class="error">
+          Au moins 6 caractères.
+        </div>
+        }
+      </div>
+
+      <div class="row">
+        <a class="link" href="#" (click)="$event.preventDefault()">Mot de passe oublié ?</a>
+      </div>
+
+      <button class="primary" type="submit" [disabled]="form.invalid">Se connecter</button>
+
+    </form>
+  </div>
+</div>

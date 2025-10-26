@@ -1,0 +1,58 @@
+.day-total {
+    width: 100%;
+    border-radius: 1rem;
+    background-color: var(--project-white-primary-color);
+    overflow: hidden;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+
+    h2 {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.8rem 1rem;
+        background-color: #8a8a8a;
+        color: var(--project-white-primary-color);
+    }
+
+    .paiements {
+        display: flex;
+        flex-direction: column;
+        padding: 1rem;
+
+        li {
+            display: flex;
+            justify-content: space-between;
+        }
+    }
+}
+
+
+@media all and (max-width: 760px) {
+    .day-total {        
+        h2 {
+            font-size: 1.2rem;
+            padding: 0.5rem 0.8rem;
+        }
+
+        .paiements {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            padding: 0.5rem;
+            gap: 1rem 4rem; 
+            p-divider{
+                display: none;
+            }
+
+            li {
+                display: flex;
+                justify-content: space-between;
+
+                span{
+                    &:first-child{
+                        font-weight: 700;
+                    }
+                }
+            }
+        }
+    }
+}
